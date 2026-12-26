@@ -1,0 +1,62 @@
+{
+  "payload_bits": 100000000,
+  "links": {
+    "hcf_dnanf_inspired": {
+      "length_m": 15000000,
+      "group_index": 1.0003,
+      "attenuation_db_km": 0.1,
+      "lanes": 16,
+      "lane_bps": 10000000000.0
+    },
+    "smf": {
+      "length_m": 15000000,
+      "group_index": 1.468,
+      "attenuation_db_km": 0.2,
+      "lanes": 16,
+      "lane_bps": 10000000000.0
+    }
+  },
+  "inputs": [
+    [
+      1.2,
+      -0.7,
+      0.3
+    ],
+    [
+      -0.4,
+      0.6,
+      1.1
+    ]
+  ],
+  "weights": [
+    [
+      0.5,
+      -0.2
+    ],
+    [
+      0.1,
+      0.9
+    ],
+    [
+      -0.3,
+      0.4
+    ]
+  ],
+  "wall": {
+    "thickness_m": 6e-07,
+    "glass_index": 1.45,
+    "core_index": 1,
+    "order": 1
+  },
+  "dark_couplings": [
+    1,
+    1
+  ],
+  "efficiency": 0.75,
+  "kitaev": {
+    "sites": 8,
+    "hopping": 1,
+    "pairing": 1,
+    "chemical_potential": 0
+  }
+}
