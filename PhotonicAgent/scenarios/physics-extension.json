@@ -1,0 +1,11 @@
+{
+  "converter": {"cooperativity": 0.5, "microwave_escape": 0.7, "optical_escape": 0.8, "frequency_hz": 5000000000, "temperature_k": 0.1, "bath_output_fraction": 0.15},
+  "wall": {"thickness_m": 0.00000075, "n_wall": 1.45, "n_core": 1.0, "orders": [1, 2, 3]},
+  "packaging": {"waist_a_m": 0.0000045, "waist_b_m": 0.000005, "offset_m": 0.0000007},
+  "ring": {"self_coupling": 0.92, "roundtrip_amplitude": 0.91},
+  "observer_beta": 0.4,
+  "decay_hz": 1200,
+  "time_s": 0.0008,
+  "single_span_survival": 0.65,
+  "assumed_topological_error": 0.02
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "routes": [
+    {
+      "length_km": 15000,
+      "span_km": 100,
+      "insertion_db": 2,
+      "tx_dbm": 0,
+      "rx_min_dbm": -26,
+      "lane_gbps": 100,
+      "lanes": 8,
+      "regeneration_us": 5,
+      "compute_after_span": 75,
+      "name": "DNANF-inspired HCF",
+      "group_index": 1.0003,
+      "attenuation_db_km": 0.09
+    },
+    {
+      "length_km": 15000,
+      "span_km": 100,
+      "insertion_db": 2,
+      "tx_dbm": 0,
+      "rx_min_dbm": -26,
+      "lane_gbps": 100,
+      "lanes": 8,
+      "regeneration_us": 5,
+      "compute_after_span": 75,
+      "name": "Conventional SMF comparator",
+      "group_index": 1.468,
+      "attenuation_db_km": 0.2
+    }
+  ],
+  "workload": {
+    "rows": 4096,
+    "input_width": 128,
+    "output_width": 24,
+    "shard_rows": 64,
+    "seed": 10642
+  },
+  "compute": {
+    "mesh_db": 2,
+    "package_db": 1,
+    "noise_std": 0.0001,
+    "service_us": 35,
+    "engines": 4
+  },
+  "geometry": {
+    "wavelength_nm": 1550,
+    "radius_um": 17.5,
+    "glass_index": 1.444,
+    "wall_um": 0.52,
+    "nested_wall_um": 0.48
+  },
+  "microled": {
+    "lanes": 64,
+    "lane_gbps": 8,
+    "tx_dbm": -10,
+    "coupling_db": 6,
+    "receiver_dbm": -20
+  },
+  "quantum": {
+    "sites": 24,
+    "hopping": 1,
+    "pairing": 0.9,
+    "mu": 0.3,
+    "coupling": 1,
+    "duration": 35,
+    "eta": 0.72,
+    "phase": 0
+  }
+}
