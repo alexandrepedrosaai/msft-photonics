@@ -1,0 +1,26 @@
+name: Validate photonic research models
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  physics:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m photonic_agent scenarios/hyperscale-15000km.json --output report.json
+      - run: python -m photonic_agent.experiments.study --output physics-report.json
+      - if: runner.os != 'Windows'
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra -Werror native/latency.cpp -o latency
+          PYTHONPATH=. python tests/check_native.py ./latency
+          c++ -std=c++17 -O2 -Wall -Wextra -Werror native/fiber_phase.cpp -o fiber_phase
+          PYTHONPATH=. python tests/check_fiber_native.py ./fiber_phase
